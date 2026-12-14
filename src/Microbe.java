@@ -85,4 +85,18 @@ public class Microbe {
     public int metabolism() {
         return (int) Math.ceil(size * 3);
     }
+    public void live() {
+        if (!alive) {
+            return;
+        }
+        energy = energy - metabolism();
+        if (energy <= 0) {
+            energy = 0;
+            alive = false;
+        }
+    }
+
+    public boolean canDivide() {
+        return alive && energy >= 80;
+    }
 }
