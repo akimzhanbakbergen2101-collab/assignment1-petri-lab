@@ -8,6 +8,28 @@ public class Microbe {
     public Microbe(String name, String species, int energy, double size) {
         this.generation = 1;
         this.alive = true;
-
+        if (name == null || name.isBlank()) {
+            this.name = "microbe";
+        } else {
+            this.name = name;
+        }
+        if (species == null || species.isBlank()) {
+            this.species = "unknown";
+        } else {
+            this.species = species;
+        }
+        if (energy >= 0 && energy <= 100) {
+            this.energy = energy;
+        } else {
+            this.energy = 50;
+        }
+        if (size >= 0.5 && size <= 10.0) {
+            this.size = size;
+        } else {
+            this.size = 1.0;
+        }
+    }
+    public Microbe(String name, String species) {
+        this(name, species, 50, 1.0);
     }
 }
