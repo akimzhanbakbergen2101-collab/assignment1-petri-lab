@@ -70,4 +70,19 @@ public class Microbe {
         }
         return false;
     }
+    public boolean eat(int food) {
+        if (!alive || food <= 0) {
+            return false;
+        }
+        if (food >= 100 - energy) {
+            energy = 100;
+        } else {
+            energy = energy + food;
+        }
+        return true;
+    }
+
+    public int metabolism() {
+        return (int) Math.ceil(size * 3);
+    }
 }
