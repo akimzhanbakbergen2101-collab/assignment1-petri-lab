@@ -80,4 +80,49 @@ public class PetriDish {
         }
         return (double) sum / alive;
     }
+    public int removeDead() {
+        int write = 0;
+        for (int i = 0; i < count; i++) {
+            if (slots[i].isAlive()) {
+                slots[write] = slots[i];
+                write++;
+            }
+        }
+        int removed = count - write;
+        for (int i = write; i < count; i++) {
+            slots[i] = null;
+        }
+        count = write;
+        return removed;
+    }
+
+    public int tick() {
+        tickNumber++;
+        int before = count;
+        for (int i = 0; i < before; i++) {
+            slots[i].live();
+        }
+        int added = 0;
+        for (int i = 0; i < before; i++) {
+            Microbe daughter = slots[i].divide();
+            if (daughter != null && add(daughter)) {
+                added++;
+            }
+        }
+        return added;
+    }
+
+    public void printReport() {
+        System.out.println("--- " + label + " | tick " + tickNumber + " | "
+                + countAlive() + " alive / " + count + " in dish (capacity " + slots.length + ") ---");
+        for (int i = 0; i < count; i++) {
+            System.out.println(slots[i]);
+        }
+    }
+
+    @Override
+    public String toString() {
+        return label + ": " + count + "/" + slots.length + " microbes, "
+                + countAlive() + " alive, avg energy " + String.format("%.1f", averageEnergy());
+    }
 }
