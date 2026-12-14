@@ -39,4 +39,45 @@ public class PetriDish {
         }
         return null;
     }
+    public void feedAll(int portion) {
+        for (int i = 0; i < count; i++) {
+            slots[i].eat(portion);
+        }
+    }
+
+    public int countAlive() {
+        int alive = 0;
+        for (int i = 0; i < count; i++) {
+            if (slots[i].isAlive()) {
+                alive++;
+            }
+        }
+        return alive;
+    }
+
+    public Microbe strongest() {
+        Microbe best = null;
+        for (int i = 0; i < count; i++) {
+            Microbe m = slots[i];
+            if (m.isAlive() && (best == null || m.getEnergy() > best.getEnergy())) {
+                best = m;
+            }
+        }
+        return best;
+    }
+
+    public double averageEnergy() {
+        int sum = 0;
+        int alive = 0;
+        for (int i = 0; i < count; i++) {
+            if (slots[i].isAlive()) {
+                sum = sum + slots[i].getEnergy();
+                alive++;
+            }
+        }
+        if (alive == 0) {
+            return 0.0;
+        }
+        return (double) sum / alive;
+    }
 }
