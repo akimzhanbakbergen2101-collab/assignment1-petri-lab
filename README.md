@@ -34,11 +34,7 @@ New daughters start to live and divide only from the next tick.
 I left the ___ blanks in my code without filling them, so the code had red errors and did not compile.
 I replaced them with the right numbers and true/false, and the errors were gone.
 
-**Why does tick() save `before`?**
-...
 
-**One bug I met and how I fixed it:**
-...
 
 ## 5. AI use
 Tool: Claude.
